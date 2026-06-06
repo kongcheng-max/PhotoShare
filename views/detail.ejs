@@ -1,0 +1,45 @@
+<%- include('header', { title: photo.title }) %>
+
+<div class="mb-3">
+  <a href="/" class="text-decoration-none text-secondary"><i class="bi bi-arrow-left"></i> 返回首页</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="detail-image-container">
+      <img src="/<%= photo.filename %>" alt="<%= photo.title %>">
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card photo-card">
+      <div class="card-body p-4">
+        <h3 class="fw-bold mb-2"><%= photo.title %></h3>
+        <p class="text-secondary">
+          <i class="bi bi-person-circle"></i> <strong><%= photo.username %></strong>
+          <span class="mx-1">&middot;</span>
+          <%= new Date(photo.uploaded_at).toLocaleDateString('zh-CN') %>
+        </p>
+        <% if (photo.description) { %>
+          <hr>
+          <p><%= photo.description %></p>
+        <% } %>
+        <hr>
+        <div class="file-info mb-3">
+          <div><i class="bi bi-file-earmark"></i> <%= photo.original_name %></div>
+          <div class="mt-1"><i class="bi bi-clock"></i> <%= new Date(photo.uploaded_at).toLocaleString('zh-CN') %></div>
+        </div>
+        <% if (user) { %>
+          <a href="/download/<%= photo.id %>" class="btn btn-primary w-100 btn-lg">
+            <i class="bi bi-download"></i> 下载原图
+          </a>
+        <% } else { %>
+          <div class="alert alert-custom text-center mb-0" style="background: var(--primary-light); color: var(--primary);">
+            <i class="bi bi-lock"></i> <a href="/login" class="fw-semibold">登录</a>后即可免费下载
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('footer') %>

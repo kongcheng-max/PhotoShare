@@ -1,0 +1,36 @@
+<%- include('header', { title: '注册' }) %>
+
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card auth-card register">
+      <div class="card-body">
+        <h3 class="fw-bold text-center mb-4"><i class="bi bi-person-plus text-success"></i> 注册</h3>
+        <form method="POST" action="/register">
+          <div class="mb-3">
+            <label for="username" class="form-label fw-semibold">用户名</label>
+            <input type="text" class="form-control" id="username" name="username" required placeholder="选择一个用户名">
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label fw-semibold">邮箱</label>
+            <input type="email" class="form-control" id="email" name="email" required placeholder="your@email.com">
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label fw-semibold">密码</label>
+            <input type="password" class="form-control" id="password" name="password" required minlength="6" placeholder="至少 6 个字符">
+          </div>
+          <div class="mb-3">
+            <label for="role" class="form-label fw-semibold">角色</label>
+            <select class="form-select" id="role" name="role" required>
+              <option value="viewer">普通用户 — 浏览和下载照片</option>
+              <option value="photographer">摄影师 — 上传和管理自己的照片</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-success w-100 btn-lg"><i class="bi bi-person-plus"></i> 注册</button>
+        </form>
+        <p class="text-center text-muted mt-3 mb-0">已有账号？<a href="/login" class="fw-semibold">立即登录</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('footer') %>

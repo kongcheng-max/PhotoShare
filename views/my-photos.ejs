@@ -1,0 +1,72 @@
+<%- include('header', { title: '我的照片' }) %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold mb-0"><i class="bi bi-collection-fill text-primary"></i> 我的照片 <span class="badge bg-secondary rounded-pill ms-2"><%= photos.length %></span></h3>
+  <a href="/upload" class="btn btn-primary"><i class="bi bi-cloud-upload"></i> 上传新照片</a>
+</div>
+
+<% if (photos.length === 0) { %>
+  <div class="empty-state">
+    <div class="empty-icon"><i class="bi bi-cloud-upload"></i></div>
+    <p class="fs-5">还没有上传任何照片</p>
+    <a href="/upload" class="btn btn-primary mt-2"><i class="bi bi-cloud-upload"></i> 上传第一张照片</a>
+  </div>
+<% } else { %>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <% photos.forEach(photo => { %>
+      <div class="col">
+        <div class="photo-card">
+          <a href="/photo/<%= photo.id %>">
+            <img src="/<%= photo.filename %>" class="card-img-top" alt="<%= photo.title %>" loading="lazy">
+          </a>
+          <div class="card-body p-3">
+            <h6 class="fw-semibold mb-1">
+              <a href="/photo/<%= photo.id %>" class="text-decoration-none text-body"><%= photo.title %></a>
+            </h6>
+            <p class="text-muted small mb-2"><%= new Date(photo.uploaded_at).toLocaleString('zh-CN') %></p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-secondary btn-sm flex-fill" data-bs-toggle="modal" data-bs-target="#editModal<%= photo.id %>">
+                <i class="bi bi-pencil"></i> 编辑
+              </button>
+              <form method="POST" action="/delete-photo/<%= photo.id %>" class="flex-fill"
+                    onsubmit="return confirm('确定要删除这张照片吗？此操作不可撤销。')">
+                <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+                  <i class="bi bi-trash"></i> 删除
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal fade" id="editModal<%= photo.id %>" tabindex="-1">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <form method="POST" action="/edit-photo/<%= photo.id %>">
+                <div class="modal-header">
+                  <h5 class="modal-title">编辑照片</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">标题</label>
+                    <input type="text" class="form-control" name="title" value="<%= photo.title %>" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">描述</label>
+                    <textarea class="form-control" name="description" rows="3"><%= photo.description || '' %></textarea>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+                  <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('footer') %>

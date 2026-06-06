@@ -1,0 +1,56 @@
+<%- include('header', { title: '上传照片' }) %>
+
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card photo-card">
+      <div class="card-body p-4">
+        <h3 class="fw-bold text-center mb-4"><i class="bi bi-cloud-upload-fill text-primary"></i> 上传照片</h3>
+        <form method="POST" action="/upload" enctype="multipart/form-data" id="uploadForm">
+          <div class="upload-zone mb-3" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon"><i class="bi bi-images"></i></div>
+            <p class="fw-semibold mb-1">拖拽照片到这里，或点击选择</p>
+            <p class="text-muted small mb-0" id="fileHint">支持 JPG / PNG / GIF / WebP · 单张最大 20MB · 一次最多 10 张</p>
+            <input type="file" id="fileInput" name="photos" accept="image/jpeg,image/png,image/gif,image/webp" multiple hidden>
+          </div>
+          <div class="mb-3">
+            <label for="title" class="form-label fw-semibold">标题</label>
+            <input type="text" class="form-control" id="title" name="title" placeholder="留空则使用文件名作为标题">
+          </div>
+          <div class="mb-3">
+            <label for="description" class="form-label fw-semibold">描述</label>
+            <textarea class="form-control" id="description" name="description" rows="2" placeholder="可选的描述文字..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 btn-lg">
+            <i class="bi bi-cloud-upload"></i> 上传
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const fileHint = document.getElementById('fileHint');
+const originalHint = fileHint.textContent;
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('dragover'); });
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  if (e.dataTransfer.files.length > 0) {
+    fileInput.files = e.dataTransfer.files;
+    updateHint();
+  }
+});
+fileInput.addEventListener('change', updateHint);
+
+function updateHint() {
+  const count = fileInput.files.length;
+  fileHint.textContent = count > 0 ? '已选择 ' + count + ' 个文件' : originalHint;
+}
+</script>
+
+<%- include('footer') %>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhotoShare - <%= typeof title !== 'undefined' ? title : '照片分享' %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-photoshare sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="/"><i class="bi bi-camera-fill"></i> PhotoShare</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-grid-fill"></i> 发现</a></li>
+          <% if (user && user.role === 'photographer') { %>
+            <li class="nav-item"><a class="nav-link" href="/upload"><i class="bi bi-cloud-upload-fill"></i> 上传</a></li>
+            <li class="nav-item"><a class="nav-link" href="/my-photos"><i class="bi bi-collection-fill"></i> 我的照片</a></li>
+          <% } %>
+        </ul>
+        <ul class="navbar-nav">
+          <% if (user) { %>
+            <li class="nav-item"><a class="nav-link" href="/profile"><i class="bi bi-person-circle"></i> <%= user.username %></a></li>
+            <li class="nav-item"><a class="nav-link text-danger" href="/logout"><i class="bi bi-box-arrow-right"></i> 退出</a></li>
+          <% } else { %>
+            <li class="nav-item"><a class="nav-link" href="/login"><i class="bi bi-box-arrow-in-right"></i> 登录</a></li>
+            <li class="nav-item"><a class="nav-link" href="/register"><i class="bi bi-person-plus"></i> 注册</a></li>
+          <% } %>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <% if (message) { %>
+      <div class="alert alert-<%= message.type === 'error' ? 'danger' : message.type === 'success' ? 'success' : message.type === 'warning' ? 'warning' : 'info' %> alert-dismissible fade show alert-custom" role="alert">
+        <% if (message.type === 'success') { %><i class="bi bi-check-circle-fill me-2"></i><% } %>
+        <% if (message.type === 'error') { %><i class="bi bi-exclamation-triangle-fill me-2"></i><% } %>
+        <% if (message.type === 'warning') { %><i class="bi bi-info-circle-fill me-2"></i><% } %>
+        <%= message.text %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    <% } %>

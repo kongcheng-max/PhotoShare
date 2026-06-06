@@ -1,0 +1,40 @@
+<%- include('header', { title: '个人中心' }) %>
+
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card photo-card">
+      <div class="card-body text-center p-4">
+        <div class="profile-avatar"><%= profile.username.charAt(0).toUpperCase() %></div>
+        <h3 class="fw-bold"><%= profile.username %></h3>
+        <span class="badge <%= profile.role === 'photographer' ? 'badge-photographer' : 'badge-viewer' %> rounded-pill px-3 py-2 mb-3">
+          <%= profile.role === 'photographer' ? '摄影师' : '普通用户' %>
+        </span>
+      </div>
+      <div class="list-group list-group-flush border-top">
+        <div class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+          <span class="text-secondary">邮箱</span>
+          <span class="fw-semibold"><%= profile.email %></span>
+        </div>
+        <div class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+          <span class="text-secondary">角色</span>
+          <span class="fw-semibold"><%= profile.role === 'photographer' ? '摄影师' : '普通用户' %></span>
+        </div>
+        <div class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+          <span class="text-secondary">注册时间</span>
+          <span class="fw-semibold"><%= new Date(profile.created_at).toLocaleDateString('zh-CN') %></span>
+        </div>
+        <% if (profile.role === 'photographer') { %>
+          <div class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+            <span class="text-secondary">已上传照片</span>
+            <span class="fw-bold fs-5 text-primary"><%= photoCount %></span>
+          </div>
+        <% } %>
+      </div>
+      <div class="card-body text-center py-3">
+        <a href="/" class="btn btn-outline-primary"><i class="bi bi-house"></i> 返回首页</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('footer') %>

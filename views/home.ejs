@@ -1,0 +1,61 @@
+<%- include('header', { title: '发现照片' }) %>
+
+<div class="row align-items-center mb-4">
+  <div class="col-md-8">
+    <form method="GET" action="/">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input type="text" name="search" class="form-control form-control-lg border-start-0" placeholder="搜索照片标题..."
+               value="<%= typeof search !== 'undefined' ? search : '' %>">
+      </div>
+    </form>
+  </div>
+  <div class="col-md-4 mt-2 mt-md-0">
+    <form method="GET" action="/" id="sortForm">
+      <% if (typeof search !== 'undefined' && search) { %><input type="hidden" name="search" value="<%= search %>"><% } %>
+      <select name="sort" class="form-select form-select-lg" onchange="document.getElementById('sortForm').submit()">
+        <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>最新上传</option>
+        <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>最早上传</option>
+      </select>
+    </form>
+  </div>
+</div>
+
+<% if (photos.length === 0) { %>
+  <div class="empty-state">
+    <div class="empty-icon"><i class="bi bi-camera"></i></div>
+    <p class="fs-5">还没有上传任何照片</p>
+    <% if (user && user.role === 'photographer') { %>
+      <a href="/upload" class="btn btn-primary mt-2"><i class="bi bi-cloud-upload"></i> 上传第一张照片</a>
+    <% } %>
+  </div>
+<% } else { %>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <% photos.forEach(photo => { %>
+      <div class="col">
+        <div class="photo-card">
+          <a href="/photo/<%= photo.id %>">
+            <img src="/<%= photo.filename %>" class="card-img-top" alt="<%= photo.title %>" loading="lazy">
+          </a>
+          <div class="card-body p-3">
+            <h6 class="fw-semibold mb-1">
+              <a href="/photo/<%= photo.id %>" class="text-decoration-none text-body"><%= photo.title %></a>
+            </h6>
+            <p class="text-secondary small mb-2">
+              <i class="bi bi-person"></i> <%= photo.username %>
+              <span class="mx-1">&middot;</span>
+              <%= new Date(photo.uploaded_at).toLocaleDateString('zh-CN') %>
+            </p>
+            <% if (user) { %>
+              <a href="/download/<%= photo.id %>" class="btn btn-primary btn-sm w-100">
+                <i class="bi bi-download"></i> 免费下载
+              </a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('footer') %>

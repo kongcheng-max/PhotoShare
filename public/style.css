@@ -1,0 +1,209 @@
+:root {
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-light: #eff6ff;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-hover: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Navbar */
+.navbar-photoshare {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.navbar-photoshare .navbar-brand {
+  color: var(--primary) !important;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.navbar-photoshare .nav-link {
+  color: var(--text-secondary) !important;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+.navbar-photoshare .nav-link:hover,
+.navbar-photoshare .nav-link.active {
+  color: var(--primary) !important;
+}
+
+/* Photo cards */
+.photo-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.photo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+.photo-card .card-img-top {
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.photo-card:hover .card-img-top {
+  transform: scale(1.03);
+}
+
+/* Detail page */
+.detail-image-container {
+  background: #1e293b;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.detail-image-container img {
+  max-height: 70vh;
+  object-fit: contain;
+  width: 100%;
+}
+
+/* Upload drop zone */
+.upload-zone {
+  border: 2px dashed #cbd5e1;
+  border-radius: var(--radius);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.upload-zone:hover,
+.upload-zone.dragover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.upload-zone .upload-icon {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+/* Profile avatar */
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 auto 0.75rem;
+}
+
+/* Flash messages */
+.alert-custom {
+  border-radius: var(--radius-sm);
+  border: none;
+  font-weight: 500;
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  border-radius: var(--radius-sm);
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.btn-outline-primary {
+  border-radius: var(--radius-sm);
+}
+.btn-success {
+  border-radius: var(--radius-sm);
+}
+.btn-danger {
+  border-radius: var(--radius-sm);
+}
+.btn-outline-secondary {
+  border-radius: var(--radius-sm);
+}
+
+/* Auth cards */
+.auth-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.auth-card .card-body {
+  padding: 2rem;
+}
+.auth-card::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: var(--primary);
+}
+.auth-card.register::before {
+  background: var(--success);
+}
+
+/* Role badge */
+.badge-photographer {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 500;
+}
+.badge-viewer {
+  background: var(--success);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* File info box */
+.file-info {
+  background: var(--primary-light);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+/* Empty state */
+.empty-state {
+  padding: 4rem 1rem;
+  text-align: center;
+}
+.empty-state .empty-icon {
+  font-size: 4rem;
+  color: var(--text-muted);
+}
+.empty-state p {
+  color: var(--text-secondary);
+  margin-top: 1rem;
+}
+
+/* Footer */
+.footer-photoshare {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 0;
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 3rem;
+}
